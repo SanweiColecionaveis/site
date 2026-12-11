@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="imagens/logo.png">
+<title>Sanwei Colecionáveis</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#2a2a2a;--card:rgba(24,22,30,.82);--tx:#f4f1fa;--mut:#bdb5cc;--ac:#a78bfa;--act:#1b1030;--bd:rgba(167,139,250,.28);--wa:#22c55e;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);position:relative;color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--bg) url("imagens/fundo.webp") center/cover no-repeat}
+.w{max-width:960px;margin:0 auto;padding:0 18px}
+header{padding:28px 0 8px;text-align:center}
+.logo{display:block;margin:0 auto;width:min(340px,80%);height:auto}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sub{color:var(--mut);margin:6px 0 0}
+h2{font-size:1.3rem;margin:34px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.p{background:var(--card);border:1px solid var(--bd);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.ph{height:170px;display:flex;align-items:center;justify-content:center;font-size:3.4rem;background:rgba(167,139,250,.14)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.pb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.pb b{font-size:1rem}.pb span{color:var(--mut);font-size:.88rem}
+.pr{color:var(--ac);font-weight:700;margin-top:auto;padding-top:6px}
+button,.btn{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:11px 16px;font-weight:600;background:var(--ac);color:var(--act);text-align:center;text-decoration:none;display:inline-block}
+.p button{margin-top:8px;width:100%;background:transparent;color:var(--ac);border:1.5px solid var(--ac)}
+form{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;display:grid;gap:12px}
+label{font-size:.88rem;font-weight:600;display:grid;gap:5px}
+input,select,textarea{font:inherit;color:var(--tx);background:rgba(0,0,0,.35);border:1px solid var(--bd);border-radius:9px;padding:10px;width:100%}
+textarea{min-height:100px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:480px){.row{grid-template-columns:1fr}}
+#prev{max-width:180px;border-radius:10px;display:none;border:1px solid var(--bd)}
+.wa{background:var(--wa);color:#fff;font-size:1.05rem;padding:14px}
+.hint{font-size:.82rem;color:var(--mut);margin:0}
+#err{color:#dc2626;font-size:.88rem;margin:0;display:none}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--wa);color:#fff;border-radius:999px;padding:13px 18px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.fb{display:none;gap:10px;border:1px dashed var(--bd);border-radius:10px;padding:12px}
+.fb .btn{background:transparent;color:var(--ac);border:1.5px solid var(--ac)}
+button,.btn{transition:transform .18s ease,box-shadow .18s ease,filter .18s ease,background-color .18s ease,color .18s ease}
+.p{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.ph{overflow:hidden}
+.ph img{transition:transform .5s ease}
+.fab::after{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid var(--wa);animation:ring 2.4s ease-out infinite;pointer-events:none}
+@keyframes ring{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.5);opacity:0}}
+@media (hover:hover){
+.p .pw:hover,.lb .pw:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.lbx:hover,.lbn:hover{background:rgba(255,255,255,.28)}
+.p:hover{transform:translateY(-6px);box-shadow:0 12px 28px rgba(0,0,0,.45);border-color:var(--ac)}
+.p:hover .ph img{transform:scale(1.07)}
+.p button:hover{background:var(--ac);color:var(--act);transform:translateY(-1px)}
+.wa:hover{filter:brightness(1.1);transform:translateY(-2px);box-shadow:0 8px 20px rgba(34,197,94,.35)}
+.fab:hover{transform:translateY(-3px) scale(1.05);box-shadow:0 8px 22px rgba(0,0,0,.4)}
+.fb .btn:hover{background:var(--ac);color:var(--act)}
+#cp:hover{filter:brightness(1.1);transform:translateY(-2px)}
+}
+button:active,.btn:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+.ph.zoom{position:relative;cursor:zoom-in}
+.ph.zoom::after{content:"🔍";position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.6);border-radius:999px;padding:3px 8px;font-size:.8rem}
+.p .pw{display:block;margin-top:8px;background:var(--wa);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0 0}
+.chip{background:var(--card);border:1px solid var(--bd);border-radius:999px;padding:6px 13px;font-size:.85rem}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.st{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px 16px}
+.st i{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--ac);color:var(--act);font-style:normal;font-weight:700;margin-bottom:6px}
+.st b{display:block;margin-bottom:2px}.st span{color:var(--mut);font-size:.9rem}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(10,8,16,.93);display:flex;align-items:center;justify-content:center;flex-direction:column;padding:56px 14px 20px}
+.lb[hidden]{display:none}
+.lb figure{margin:0;text-align:center;max-width:100%}
+.lb img{max-width:min(92vw,900px);max-height:68vh;border-radius:12px;display:block;margin:0 auto}
+.lb figcaption{margin-top:12px;display:grid;gap:8px;justify-items:center}
+.lb .pw{background:var(--wa);color:#fff}
+.lbx,.lbn{position:absolute;background:rgba(255,255,255,.12);color:#fff;border-radius:999px;width:44px;height:44px;padding:0;font-size:1.6rem;line-height:1;display:flex;align-items:center;justify-content:center}
+.lbx{top:calc(12px + env(safe-area-inset-top,0px));right:14px}
+.lbn{top:45%}.lbp{left:10px}.lbs{right:10px}
+footer a{color:var(--ac);text-decoration:none;font-weight:600}
+footer{text-align:center;color:var(--mut);font-size:.85rem;padding:30px 0 90px}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+  <img class="logo" src="imagens/logo.png" alt="Sanwei Colecionáveis">
+  <h1 id="nome" class="vh"></h1>
+  <p class="sub">Três dimensões. Infinitas coleções.</p>
+  <div class="chips"><span class="chip">⏱️ Prazo a partir de 3 dias</span><span class="chip">💸 Pagamento via Pix</span><span class="chip">🚚 Entregamos · frete por conta do cliente</span></div>
+</header>
+
+<h2>Nossos produtos</h2>
+<div class="grid" id="grid"></div>
+
+<h2>Como funciona</h2>
+<div class="steps">
+  <div class="st"><i>1</i><b>Escolha ou descreva</b><span>Escolha um produto da vitrine ou conte a sua ideia no formulário.</span></div>
+  <div class="st"><i>2</i><b>Fale com a gente</b><span>Envie pelo WhatsApp. Se tiver uma foto de referência, é só mandar junto.</span></div>
+  <div class="st"><i>3</i><b>Combine e receba</b><span>Combinamos orçamento e prazo (a partir de 3 dias, conforme a peça). Pagamento via Pix; entregamos, com frete por conta do cliente.</span></div>
+</div>
+
+<h2 id="pedido">Peça o seu modelo</h2>
+<form id="f" onsubmit="return false">
+  <div class="row">
+    <label>Seu nome<input id="nm" placeholder="Como podemos te chamar?"></label>
+    <label>Quantidade<input id="qt" type="number" min="1" value="1"></label>
+  </div>
+  <label>Produto / tipo de peça<input id="pd" placeholder="Ex.: Bolsa, caneca, vestido…"></label>
+  <div class="row">
+    <label>Tamanho<input id="tm" placeholder="Ex.: M, 30 cm…"></label>
+    <label>Cor(es)<input id="cr" placeholder="Ex.: azul e branco"></label>
+  </div>
+  <label>Descreva como você quer<textarea id="ds" placeholder="Detalhes, estilo, nome ou frase para personalizar, prazo desejado…"></textarea></label>
+  <label>Foto de referência (opcional)<input id="ft" type="file" accept="image/*"></label>
+  <img id="prev" alt="Prévia da foto de referência">
+  <p id="err"></p>
+  <button class="wa" id="env">Enviar pedido pelo WhatsApp</button>
+  <div id="fb" class="fb">
+    <p class="hint"><b>Se o WhatsApp não abriu</b>, copie a mensagem abaixo e envie para <b id="num"></b>.<span id="fh"></span></p>
+    <textarea id="msg" readonly></textarea>
+    <button type="button" id="cp">Copiar mensagem</button>
+    <a class="btn" id="ab" target="_blank" rel="noopener">Tentar abrir o WhatsApp de novo</a>
+  </div>
+  <p class="hint">O orçamento é combinado direto com a gente no WhatsApp. Se tiver foto, no celular ela é anexada na hora; se não, é só anexar na conversa.</p>
+</form>
+</div>
+
+<div id="lb" class="lb" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada">
+  <button class="lbx" id="lbx" aria-label="Fechar">×</button>
+  <button class="lbn lbp" id="lbp" aria-label="Foto anterior">‹</button>
+  <figure><img id="lbi" alt=""><figcaption id="lbc"></figcaption></figure>
+  <button class="lbn lbs" id="lbs" aria-label="Próxima foto">›</button>
+</div>
+
+<a class="btn fab" id="fab" target="_blank" rel="noopener">WhatsApp</a>
+<footer>© <span id="ano"></span> <span id="nome2"></span> · <a href="https://instagram.com/sanweicolecionaveis" target="_blank" rel="noopener">@sanweicolecionaveis</a></footer>
+
+<script>
+/* ===== EDITE AQUI =====
+   Para ADICIONAR um produto: suba a foto na pasta "imagens" e copie um bloco { ... }
+   da lista abaixo, trocando nome, desc (descrição), preco e foto. Separe os blocos com vírgula.
+   Para ter VÁRIAS fotos num produto (ampliação com setas), acrescente: fotos: ["imagens/a.jpg","imagens/b.jpg"]
+   Para REMOVER: apague o bloco inteiro. Para mudar o preço: troque o texto de "preco". */
+var LOJA = "Sanwei Colecionáveis";
+var WHATS = "5582991480337"; /* DDI + DDD + número, só dígitos. Ex.: 5511999998888 */
+var PRODUTOS = [
+  {
+    nome: "Presépio Iluminado",
+    desc: "Presépio decorativo com luz quente que realça a Sagrada Família, os animais e a estrela dourada no topo. Um charme para o Natal e uma ótima ideia de presente.",
+    preco: "R$ 95,00",
+    emoji: "✨",
+    foto: "imagens/presepio-iluminado.jpg"
+  },
+  {
+    nome: "Gato Brincalhão",
+    desc: "Gatinho fofo abraçado a uma bola de Natal com estampas de árvores e flocos de neve, com luz quente que deixa a peça ainda mais aconchegante. Perfeito para decorar e presentear.",
+    preco: "R$ 115,00",
+    emoji: "🐱",
+    foto: "imagens/gato-brincalhao.jpg"
+  },
+  {
+    nome: "Vaso Pet - Cachorro e Gato",
+    desc: "Vasinhos fofos em formato de cachorrinho e gatinho, ideais para suculentas e plantinhas pequenas. Os olhos são modulares, o que dá um toque de personalidade a cada vaso. Um charme para a mesa, a estante ou para presentear.",
+    preco: "R$ 140,00",
+    emoji: "🪴",
+    foto: "imagens/vaso-pet-cachorro-e-gato.jpg"
+  },
+  {
+    nome: "Noel e seus Presentes",
+    desc: "Papai Noel espiando o saco cheio de presentes, com luz quente por dentro que deixa tudo mágico. Um enfeite cheio de charme para o Natal e um presente que encanta.",
+    preco: "R$ 80,00",
+    emoji: "🎅",
+    foto: "imagens/noel-e-seus-presentes.jpg"
+  },
+  {
+    nome: "Anjo Guardião",
+    desc: "Anjo de asas abertas protegendo a Sagrada Família, com luz quente que ilumina a cena por dentro. Um símbolo de fé e proteção para o Natal e para o ano todo, ótimo para presentear.",
+    preco: "R$ 90,00",
+    emoji: "👼",
+    foto: "imagens/anjo-guardiao.jpg"
+  },
+  {
+    nome: "Bandejas Natalinas",
+    desc: "Bandejas decorativas nos formatos de meia de Natal, floco de neve e árvore de Natal, com detalhes desenhados. Ótimas para servir doces e balas na ceia ou enfeitar a mesa.",
+    preco: "R$ 40,00 (cada)",
+    emoji: "🎄",
+    foto: "imagens/bandejas-natalinas.jpg",
+    fotos: ["imagens/bandejas-natalinas-grande.jpg"]
+  },
+  {
+    nome: "Empilha Dragão",
+    desc: "Quebra-cabeça de montar em formato de dragãozinho fofo, com peças que se desmontam e se encaixam sobre uma base redonda. Diversão para montar, desafiar e ainda enfeitar a estante ou a mesa.",
+    preco: "R$ 235,00",
+    emoji: "🐉",
+    foto: "imagens/empilha-dragao.jpg",
+    fotos: ["imagens/empilha-dragao-grande.jpg"]
+  }
+];
+/* ====================== */
+var $ = function(i){return document.getElementById(i)};
+function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
+$("nome").textContent=LOJA;$("nome2").textContent=LOJA;$("ano").textContent=new Date().getFullYear();
+document.title=LOJA;
+var base="https://wa.me/"+WHATS;
+$("fab").href=base+"?text="+encodeURIComponent("Olá! Vim pelo site e gostaria de um orçamento.");
+function zapProd(p){return base+"?text="+encodeURIComponent("Olá! Tenho interesse no *"+p.nome+"* ("+p.preco+"). Pode me passar mais informações?")}
+$("grid").innerHTML=PRODUTOS.map(function(p,i){
+  var img=p.foto?'<img src="'+p.foto+'" alt="'+esc(p.nome)+'" loading="lazy">':p.emoji;
+  var ph=p.foto?'<div class="ph zoom" role="button" tabindex="0" aria-label="Ampliar foto de '+esc(p.nome)+'" onclick="abrir('+i+')" onkeydown="if(event.key===\'Enter\')abrir('+i+')">':'<div class="ph">';
+  return '<div class="p">'+ph+img+'</div><div class="pb"><b>'+esc(p.nome)+'</b><span>'+esc(p.desc)+'</span><div class="pr">'+esc(p.preco)+'</div><a class="btn pw" target="_blank" rel="noopener" href="'+zapProd(p)+'">Pedir pelo WhatsApp</a><button onclick="pedir('+i+')">Personalizar este modelo</button></div></div>';
+}).join("");
+var LB={i:0,n:0,fs:[]};
+function abrir(i){var p=PRODUTOS[i];LB.i=i;LB.n=0;LB.fs=(p.fotos&&p.fotos.length)?p.fotos:[p.foto];mostrar();$("lb").hidden=false;document.body.style.overflow="hidden";$("lbx").focus()}
+function mostrar(){var p=PRODUTOS[LB.i],m=LB.fs.length>1;
+  $("lbi").src=LB.fs[LB.n];$("lbi").alt=p.nome;
+  $("lbc").innerHTML='<span><b>'+esc(p.nome)+'</b> · '+esc(p.preco)+(m?' · '+(LB.n+1)+'/'+LB.fs.length:'')+'</span><a class="btn pw" target="_blank" rel="noopener" href="'+zapProd(p)+'">Pedir pelo WhatsApp</a>';
+  $("lbp").style.display=$("lbs").style.display=m?"flex":"none"}
+function trocar(d){var n=LB.fs.length;LB.n=(LB.n+d+n)%n;mostrar()}
+function fechar(){$("lb").hidden=true;document.body.style.overflow=""}
+$("lbx").onclick=fechar;$("lbp").onclick=function(){trocar(-1)};$("lbs").onclick=function(){trocar(1)};
+$("lb").addEventListener("click",function(e){if(e.target===this)fechar()});
+document.addEventListener("keydown",function(e){if($("lb").hidden)return;
+  if(e.key==="Escape")fechar();else if(LB.fs.length>1&&e.key==="ArrowLeft")trocar(-1);else if(LB.fs.length>1&&e.key==="ArrowRight")trocar(1)});
+function pedir(i){$("pd").value=PRODUTOS[i].nome;$("pedido").scrollIntoView();$("ds").focus({preventScroll:true})}
+$("ft").addEventListener("change",function(){
+  var f=this.files[0],p=$("prev");
+  if(!f){p.style.display="none";return}
+  p.src=URL.createObjectURL(f);p.style.display="block";
+});
+$("num").textContent="("+WHATS.slice(2,4)+") "+WHATS.slice(4,9)+"-"+WHATS.slice(9);
+$("cp").addEventListener("click",function(){
+  var m=$("msg");m.focus();m.select();
+  var ok=false;try{ok=document.execCommand("copy")}catch(x){}
+  $("cp").textContent=ok?"Mensagem copiada!":"Selecione e copie o texto acima";
+});
+$("env").addEventListener("click",function(){
+  var e=$("err"),nm=$("nm").value.trim(),pd=$("pd").value.trim(),ds=$("ds").value.trim();
+  if(!nm||!pd){e.textContent="Preencha seu nome e o produto desejado.";e.style.display="block";return}
+  e.style.display="none";
+  var f=$("ft").files[0];
+  var t="Olá! Quero fazer um pedido personalizado.\n\n"+
+    "*Nome:* "+nm+"\n*Produto:* "+pd+"\n*Quantidade:* "+($("qt").value||1)+
+    ($("tm").value.trim()?"\n*Tamanho:* "+$("tm").value.trim():"")+
+    ($("cr").value.trim()?"\n*Cor(es):* "+$("cr").value.trim():"")+
+    (ds?"\n*Detalhes:* "+ds:"")+
+    (f?"\n\n(Foto de referência anexada)":"")+"\n\nPode me passar o orçamento?";
+  var url=base+"?text="+encodeURIComponent(t);
+  $("msg").value=t;$("ab").href=url;$("cp").textContent="Copiar mensagem";
+  $("fh").textContent=f?" Não esqueça de anexar a foto de referência na conversa.":"";
+  $("fb").style.display="grid";
+  try{
+    if(f&&navigator.canShare&&navigator.canShare({files:[f]})){
+      navigator.share({files:[f],text:t}).catch(function(){});
+      return;
+    }
+  }catch(x){}
+  try{window.open(url,"_blank")}catch(x){}
+});
+</script>
+</body>
+</html>

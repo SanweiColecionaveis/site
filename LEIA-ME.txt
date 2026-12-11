@@ -1,0 +1,32 @@
+SANWEI COLECIONÁVEIS - SITE
+
+CONTEÚDO
+- index.html  -> o site (é nele que você edita preços, produtos, WhatsApp, slogan)
+- imagens/    -> fotos, logo e fundo
+
+COMO COLOCAR NO AR (GitHub Pages) - faça pelo COMPUTADOR
+1. Crie uma conta grátis em github.com
+2. Clique em "New repository". Nome sugerido: sanwei. Deixe como Public e crie.
+3. Na página do repositório, clique em "uploading an existing file".
+4. Arraste para lá o arquivo index.html E a pasta imagens (com tudo dentro).
+5. Clique em "Commit changes".
+6. Vá em Settings > Pages. Em "Branch", escolha main e a pasta / (root). Salve.
+7. Aguarde 1 a 2 minutos. O endereço será:
+   https://SEU-USUARIO.github.io/sanwei
+
+COMO EDITAR DEPOIS
+- Abra o index.html no GitHub, clique no ícone de lápis, mude o texto e clique em "Commit changes".
+- O site atualiza sozinho em poucos minutos.
+- Tudo que você muda fica na parte "EDITE AQUI", no começo do bloco <script>.
+
+COMO ADICIONAR UM PRODUTO
+1. Entre na pasta imagens e use "Add file > Upload files" para subir a foto.
+   Dica: use nome sem acento e sem espaço (ex.: caneca-gamer.jpg).
+2. Abra o index.html, copie um bloco { ... } de produto, cole logo depois de outro
+   (lembre da vírgula entre os blocos) e troque nome, desc, preco e foto.
+3. Salve com "Commit changes".
+
+FOTOS: o cartão usa a foto principal ("foto"). Para ampliar com mais detalhe, ou ter
+várias fotos do mesmo produto, use "fotos: [...]" (veja o comentário EDITE AQUI no index.html).
+
+DICA: fotos leves (até uns 100 KB) deixam o site mais rápido no celular.
