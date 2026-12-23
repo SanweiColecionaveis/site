@@ -87,20 +87,21 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;padding:30px 0 90px}
   <img class="logo" src="imagens/logo.png" alt="Sanwei Colecionáveis">
   <h1 id="nome" class="vh"></h1>
   <p class="sub">Três dimensões. Infinitas coleções.</p>
-  <div class="chips"><span class="chip">⏱️ Prazo a partir de 3 dias</span><span class="chip">💸 Pagamento via Pix</span><span class="chip">🚚 Entregamos para todo Brasil</span></div>
+  <div class="chips"><span class="chip">⏱️ Prazo a partir de 3 dias</span><span class="chip">💸 Pagamento via Pix</span><span class="chip">🚚 Entregamos · frete por conta do cliente</span></div>
 </header>
 
-<h2>NOSSO CATÁLOGO</h2>
+<h2>Nossos produtos</h2>
+<p class="hint" style="margin:-6px 0 14px">Toque em “Pedir pelo WhatsApp” e, na conversa, em <b>Enviar</b> para o pedido chegar até nós.</p>
 <div class="grid" id="grid"></div>
 
-<h2>COMO FUNCIONA</h2>
+<h2>Como funciona</h2>
 <div class="steps">
   <div class="st"><i>1</i><b>Escolha ou descreva</b><span>Escolha um produto da vitrine ou conte a sua ideia no formulário.</span></div>
-  <div class="st"><i>2</i><b>Fale com a gente</b><span>Envie pelo WhatsApp. Se tiver uma foto de referência, é só mandar junto.</span></div>
+  <div class="st"><i>2</i><b>Fale com a gente</b><span>O WhatsApp abre com a mensagem pronta: é só tocar em <b>Enviar</b>. Se tiver foto de referência, mande junto.</span></div>
   <div class="st"><i>3</i><b>Combine e receba</b><span>Combinamos orçamento e prazo (a partir de 3 dias, conforme a peça). Pagamento via Pix; entregamos, com frete por conta do cliente.</span></div>
 </div>
 
-<h2 id="pedido">PEÇA SEU MODELO</h2>
+<h2 id="pedido">Peça o seu modelo</h2>
 <form id="f" onsubmit="return false">
   <div class="row">
     <label>Seu nome<input id="nm" placeholder="Como podemos te chamar?"></label>
@@ -117,12 +118,12 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;padding:30px 0 90px}
   <p id="err"></p>
   <button class="wa" id="env">Enviar pedido pelo WhatsApp</button>
   <div id="fb" class="fb">
-    <p class="hint"><b>Se o WhatsApp não abriu</b>, copie a mensagem abaixo e envie para <b id="num"></b>.<span id="fh"></span></p>
+    <p class="hint"><b>Falta só um passo:</b> no WhatsApp, toque em <b>Enviar</b> para o pedido chegar até nós. <b>Se ele não abriu</b>, copie a mensagem abaixo e envie para <b id="num"></b>.<span id="fh"></span></p>
     <textarea id="msg" readonly></textarea>
     <button type="button" id="cp">Copiar mensagem</button>
     <a class="btn" id="ab" target="_blank" rel="noopener">Tentar abrir o WhatsApp de novo</a>
   </div>
-  <p class="hint">O orçamento é combinado direto com a gente no WhatsApp. Se tiver foto, no celular ela é anexada na hora; se não, é só anexar na conversa.</p>
+  <p class="hint">Ao clicar, o WhatsApp abre com a mensagem pronta. Para o pedido chegar até nós, toque em <b>Enviar</b> na conversa. Se tiver foto de referência, anexe ela lá (ícone de clipe) antes de enviar.</p>
 </form>
 </div>
 
@@ -134,7 +135,7 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;padding:30px 0 90px}
 </div>
 
 <a class="btn fab" id="fab" target="_blank" rel="noopener">WhatsApp</a>
-<footer>© <span id="ano"></span> <span id="nome2"></span> · <a href="https://instagram.com/sanweicolecionaveis" target="_blank" rel="noopener">@sanweicolecionaveis</a></footer>
+<footer>© <span id="ano"></span> <span id="nome2"></span> · <a id="fz" target="_blank" rel="noopener"></a> · <a href="https://instagram.com/sanweicolecionaveis" target="_blank" rel="noopener">@sanweicolecionaveis</a></footer>
 
 <script>
 /* ===== EDITE AQUI =====
@@ -148,42 +149,42 @@ var PRODUTOS = [
   {
     nome: "Presépio Iluminado",
     desc: "Presépio decorativo com luz quente que realça a Sagrada Família, os animais e a estrela dourada no topo. Um charme para o Natal e uma ótima ideia de presente.",
-    preco: "R$ 94,99",
+    preco: "R$ 95,00",
     emoji: "✨",
     foto: "imagens/presepio-iluminado.jpg"
   },
   {
     nome: "Gato Brincalhão",
     desc: "Gatinho fofo abraçado a uma bola de Natal com estampas de árvores e flocos de neve, com luz quente que deixa a peça ainda mais aconchegante. Perfeito para decorar e presentear.",
-    preco: "R$ 114,99",
+    preco: "R$ 115,00",
     emoji: "🐱",
     foto: "imagens/gato-brincalhao.jpg"
   },
   {
     nome: "Vaso Pet - Cachorro e Gato",
     desc: "Vasinhos fofos em formato de cachorrinho e gatinho, ideais para suculentas e plantinhas pequenas. Os olhos são modulares, o que dá um toque de personalidade a cada vaso. Um charme para a mesa, a estante ou para presentear.",
-    preco: "R$ 139,99",
+    preco: "R$ 140,00",
     emoji: "🪴",
     foto: "imagens/vaso-pet-cachorro-e-gato.jpg"
   },
   {
     nome: "Noel e seus Presentes",
     desc: "Papai Noel espiando o saco cheio de presentes, com luz quente por dentro que deixa tudo mágico. Um enfeite cheio de charme para o Natal e um presente que encanta.",
-    preco: "R$ 79,99",
+    preco: "R$ 80,00",
     emoji: "🎅",
     foto: "imagens/noel-e-seus-presentes.jpg"
   },
   {
     nome: "Anjo Guardião",
     desc: "Anjo de asas abertas protegendo a Sagrada Família, com luz quente que ilumina a cena por dentro. Um símbolo de fé e proteção para o Natal e para o ano todo, ótimo para presentear.",
-    preco: "R$ 89,99",
+    preco: "R$ 90,00",
     emoji: "👼",
     foto: "imagens/anjo-guardiao.jpg"
   },
   {
     nome: "Bandejas Natalinas",
     desc: "Bandejas decorativas nos formatos de meia de Natal, floco de neve e árvore de Natal, com detalhes desenhados. Ótimas para servir doces e balas na ceia ou enfeitar a mesa.",
-    preco: "R$ 39,99 (cada)",
+    preco: "R$ 40,00 (cada)",
     emoji: "🎄",
     foto: "imagens/bandejas-natalinas.jpg",
     fotos: ["imagens/bandejas-natalinas-grande.jpg"]
@@ -191,7 +192,7 @@ var PRODUTOS = [
   {
     nome: "Empilha Dragão",
     desc: "Quebra-cabeça de montar em formato de dragãozinho fofo, com peças que se desmontam e se encaixam sobre uma base redonda. Diversão para montar, desafiar e ainda enfeitar a estante ou a mesa.",
-    preco: "R$ 234,99",
+    preco: "R$ 235,00",
     emoji: "🐉",
     foto: "imagens/empilha-dragao.jpg",
     fotos: ["imagens/empilha-dragao-grande.jpg"]
@@ -229,6 +230,7 @@ $("ft").addEventListener("change",function(){
   p.src=URL.createObjectURL(f);p.style.display="block";
 });
 $("num").textContent="("+WHATS.slice(2,4)+") "+WHATS.slice(4,9)+"-"+WHATS.slice(9);
+$("fz").href=base;$("fz").textContent=$("num").textContent;
 $("cp").addEventListener("click",function(){
   var m=$("msg");m.focus();m.select();
   var ok=false;try{ok=document.execCommand("copy")}catch(x){}
@@ -249,12 +251,6 @@ $("env").addEventListener("click",function(){
   $("msg").value=t;$("ab").href=url;$("cp").textContent="Copiar mensagem";
   $("fh").textContent=f?" Não esqueça de anexar a foto de referência na conversa.":"";
   $("fb").style.display="grid";
-  try{
-    if(f&&navigator.canShare&&navigator.canShare({files:[f]})){
-      navigator.share({files:[f],text:t}).catch(function(){});
-      return;
-    }
-  }catch(x){}
   try{window.open(url,"_blank")}catch(x){}
 });
 </script>
